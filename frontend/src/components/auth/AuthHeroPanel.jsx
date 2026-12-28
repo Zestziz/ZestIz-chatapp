@@ -1,53 +1,32 @@
 import { APP_NAME } from "../AppLogo";
-import { AuthHeroPattern } from "./AuthHeroPattern";
-
-const heroPanelClassName = [
-  "relative flex min-h-[270px] shrink-0 flex-col overflow-hidden",
-  "bg-[#E8E8ED] dark:bg-black",
-  "md:w-[44%] md:max-w-xl md:border-r md:border-black/10 dark:md:border-white/10",
-  "lg:w-[42%] lg:max-w-none",
-].join(" ");
-
-const heroImageClassName = [
-  "h-auto max-h-[220px] w-[min(78%,16rem)]",
-  "animate-[auth-float-y_4.5s_ease-in-out_infinite]",
-  "object-contain object-center select-none motion-reduce:animate-none",
-  "sm:w-[min(82%,19rem)] md:max-h-[min(52vh,440px)] md:w-[min(90%,22rem)]",
-].join(" ");
+import { ImageIcon, MessageSquareTextIcon, UsersRoundIcon } from "lucide-react";
 
 export function AuthHeroPanel() {
   return (
-    <section className={heroPanelClassName}>
-      <AuthHeroPattern />
-
-      <div className="relative z-1 flex flex-1 flex-col px-6 pb-6 pt-8 md:px-8 md:pb-8 md:pt-10">
-        <div className="text-center md:text-left">
-          <p className="mb-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.28em] text-zinc-500 dark:text-[#636366]">
-            Secure gateway
-          </p>
-          <h2 className="text-balance font-mono text-[1.15rem] font-semibold uppercase leading-snug tracking-[0.06em] text-zinc-900 dark:text-white sm:text-[1.25rem]">
-            Open {APP_NAME}
-          </h2>
-          <p className="mx-auto mt-2.5 max-w-[22rem] text-pretty font-mono text-[11px] font-medium leading-relaxed tracking-wide text-zinc-600 dark:text-[#98989D] md:mx-0 md:max-w-none">
-            Chats, photos, and reactions stay in sync—sign in on the right to continue.
-          </p>
-        </div>
-
-        <div className="flex flex-1 items-center justify-center py-6 md:py-4">
-          <img
-            src="/auth.png"
-            alt=""
-            width={640}
-            height={640}
-            className={heroImageClassName}
-            draggable={false}
-            decoding="async"
-          />
-        </div>
-
-        <p className="text-center font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-zinc-500 dark:text-[#636366] md:text-left">
-          End-to-end session · Encrypted in transit
+    <section className="flex min-h-[34vh] shrink-0 flex-col justify-between bg-background px-6 py-7 sm:px-9 sm:py-9 md:min-h-0 md:w-[54%] md:border-r md:border-border md:px-12 md:py-12 lg:px-16 lg:py-14">
+      <div>
+        <p className="text-[10px] font-semibold uppercase tracking-[0.17em] text-muted">MESSAGING FOR YOUR PEOPLE</p>
+        <h1 className="mt-5 max-w-xl font-serif text-[clamp(2.15rem,5vw,4.4rem)] leading-[1.04] tracking-[-0.05em]">
+          Good conversations deserve a place of their own.
+        </h1>
+        <p className="mt-4 max-w-md text-sm leading-6 text-muted sm:text-[15px] sm:leading-7">
+          {APP_NAME} keeps your one-to-one chats, group plans, and shared moments together.
         </p>
+      </div>
+
+      <div className="mt-8 grid gap-3 border-t border-border pt-5 sm:grid-cols-3 md:mt-12 md:grid-cols-1 md:gap-0 md:border-t-0 md:pt-0">
+        <div className="flex items-center gap-3 py-1.5 md:border-t md:border-border md:py-3.5">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-surface text-accent"><MessageSquareTextIcon className="size-4" aria-hidden /></span>
+          <span className="text-xs font-medium">One-to-one conversations</span>
+        </div>
+        <div className="flex items-center gap-3 py-1.5 md:border-t md:border-border md:py-3.5">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-surface text-accent"><UsersRoundIcon className="size-4" aria-hidden /></span>
+          <span className="text-xs font-medium">Groups that grow with you</span>
+        </div>
+        <div className="flex items-center gap-3 py-1.5 md:border-t md:border-border md:py-3.5">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-surface text-accent"><ImageIcon className="size-4" aria-hidden /></span>
+          <span className="text-xs font-medium">Photos and voice notes</span>
+        </div>
       </div>
     </section>
   );

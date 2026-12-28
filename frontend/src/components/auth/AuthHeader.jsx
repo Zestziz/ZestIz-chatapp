@@ -5,18 +5,18 @@ import { WallpaperPicker } from "../WallpaperPicker"
 
 function AuthHeader() {
   return (
-    <header className="sticky top-0 z-10 flex shrink-0 items-center gap-2 border-b border-black/10 bg-[#F6F6F6]/95 px-3 py-2 backdrop-blur-md dark:border-white/10 dark:bg-[#1C1C1E]/95">
-        <div className="flex flex-1 items-center gap-2.5 px-1">
-        <AppLogo size={30} className="rounded-[7px]" alt="" />
+    <header className="relative z-10 flex shrink-0 items-center gap-3 border-b border-border bg-surface px-4 py-3 sm:px-6">
+        <div className="flex min-w-0 flex-1 items-center gap-3">
+        <AppLogo size={32} className="rounded-[8px]" alt="" />
 
-        <div>
-          <p className="truncate text-[15px] font-semibold leading-tight">{APP_NAME}</p>
-          <p className="truncate text-xs text-[#8E8E93] dark:text-[#98989D]">Private session</p>
+        <div className="min-w-0">
+          <p className="truncate text-sm font-semibold leading-tight tracking-[-0.02em]">{APP_NAME}</p>
+          <p className="mt-0.5 truncate text-[11px] text-muted">Messages for your people</p>
         </div>
       </div>
 
-      <div className="flex shrink-0 items-center gap-0.5">
-        <WallpaperPicker/>
+      <div className="flex shrink-0 items-center gap-1 rounded-[9px] border border-border bg-background p-0.5">
+        <WallpaperPicker />
 
         <ThemePresetPicker />
 
