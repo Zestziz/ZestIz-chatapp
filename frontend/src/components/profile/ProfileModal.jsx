@@ -68,10 +68,13 @@ export function ProfileModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onMouseDown={(event) => event.target === event.currentTarget && closeProfile()}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-[2px]" onMouseDown={(event) => event.target === event.currentTarget && closeProfile()}>
       <section className="max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto rounded-2xl border border-border bg-background p-4 shadow-2xl sm:p-5" role="dialog" aria-modal="true" aria-label="ZestIz profile">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-semibold">ZestIz profile</h2>
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">People</p>
+            <h2 className="text-lg font-semibold">Profile</h2>
+          </div>
           <Button variant="ghost" size="sm" isIconOnly aria-label="Close profile" onPress={closeProfile}>
             <XIcon className="size-5" />
           </Button>
@@ -89,7 +92,7 @@ export function ProfileModal() {
             <>
               <h3 className="mt-3 text-xl font-semibold">{profile.fullName}</h3>
               <p className="text-sm text-accent">@{profile.username || "user"}</p>
-              <p className="mt-2 min-h-5 max-w-xs text-sm text-muted">{profile.bio}</p>
+          <p className="mt-2 min-h-5 max-w-xs text-sm leading-relaxed text-muted">{profile.bio || "No bio added yet."}</p>
               <p className="mt-2 text-xs text-muted">
                 {isOnline ? "Online" : profile.lastSeen ? `Last seen ${new Date(profile.lastSeen).toLocaleString()}` : "Last seen unavailable"}
               </p>

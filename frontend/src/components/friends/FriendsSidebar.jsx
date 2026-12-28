@@ -27,15 +27,22 @@ export default function FriendsSidebar() {
 
   return (
     <div className="px-4 pb-4 pt-4">
-      <h2 className="text-xs font-semibold mb-3 text-foreground uppercase tracking-wider">My Friends</h2>
+      <div className="mb-3 flex items-baseline justify-between border-b border-border/70 pb-2">
+        <h2 className="text-sm font-semibold text-foreground">Friends</h2>
+        {friends.length > 0 ? <span className="text-xs text-muted">{friends.length}</span> : null}
+      </div>
 
       {friends.length === 0 && (
-        <p className="text-sm text-muted-foreground text-center py-4">You have no friends yet.</p>
+        <div className="rounded-xl border border-dashed border-border px-4 py-6 text-center">
+          <Users className="mx-auto mb-2 size-5 text-muted" />
+          <p className="text-sm font-medium text-foreground">Your people will show up here</p>
+          <p className="mt-1 text-xs text-muted">Find someone in People and start a conversation.</p>
+        </div>
       )}
 
       <ul className="space-y-2">
         {friends.map((f) => (
-          <li key={f._id} className="flex items-center justify-between group p-2 -mx-2 rounded-xl hover:bg-surface/50 transition-colors cursor-pointer select-none" onClick={() => handleMessage(f._id)}>
+          <li key={f._id} role="button" tabIndex={0} onClick={() => handleMessage(f._id)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); handleMessage(f._id); } }} className="group flex cursor-pointer select-none items-center justify-between rounded-xl p-2 transition-colors hover:bg-surface-secondary/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
             <div className="flex items-center gap-3 w-full pr-2">
               <AvatarWithOnlineIndicator isOnline={onlineUsers.includes(f._id)}>
                 <Avatar className="size-10 shrink-0 cursor-pointer">
@@ -51,12 +58,13 @@ export default function FriendsSidebar() {
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-semibold truncate">{f.fullName}</p>
                 <div
-                  className="inline-flex items-center gap-1.5 mt-0.5 px-2 py-0.5 rounded-full bg-surface/80 border border-border/50 text-[10px] sm:text-[11px] text-muted-foreground hover:bg-surface hover:text-foreground hover:border-border transition-all cursor-pointer select-none"
+                  className="mt-0.5 inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-surface px-2 py-0.5 text-[10px] text-muted transition-colors hover:text-foreground sm:text-[11px]"
                   onMouseEnter={() => getMutualCount(f._id)}
                   onClick={(e) => {
                     e.stopPropagation();
                     getMutualCount(f._id);
                   }}
+                  onKeyDown={(e) => e.stopPropagation()}
                 >
                   <Users className="size-3" />
                   {mutualCounts[f._id] != null ? (
@@ -74,7 +82,7 @@ export default function FriendsSidebar() {
               onMouseDown={(e) => e.stopPropagation()}
               onTouchStart={(e) => e.stopPropagation()}
             >
-              <Button isIconOnly size="sm" variant="light" color="primary" onPress={() => handleMessage(f._id)} className="hidden sm:flex">
+                  <Button isIconOnly size="sm" variant="light" aria-label={`Message ${f.fullName}`} onPress={() => handleMessage(f._id)} className="hidden text-accent sm:flex">
                 <MessageSquare className="size-4" />
               </Button>
               <Button isIconOnly size="sm" variant="light" color="danger" onPress={() => removeFriend(f._id)} className="hidden sm:flex">

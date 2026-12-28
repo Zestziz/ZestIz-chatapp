@@ -19,7 +19,7 @@ export default function PrivacySettingsTab() {
           onClick={() => updatePrivacy("everyone")}
           className={`flex-1 flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-medium transition-all duration-150 ease-in-out active:scale-95 ${
             messagePermission === "everyone"
-              ? "bg-blue-600 text-white shadow-sm"
+              ? "bg-accent text-accent-foreground shadow-sm"
               : "text-muted hover:bg-surface"
           }`}
         >
@@ -29,7 +29,7 @@ export default function PrivacySettingsTab() {
           onClick={() => updatePrivacy("friends_only")}
           className={`flex-1 flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-medium transition-all duration-150 ease-in-out active:scale-95 ${
             messagePermission === "friends_only"
-              ? "bg-blue-600 text-white shadow-sm"
+              ? "bg-accent text-accent-foreground shadow-sm"
               : "text-muted hover:bg-surface"
           }`}
         >
