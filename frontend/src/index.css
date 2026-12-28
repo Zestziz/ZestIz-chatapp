@@ -17,50 +17,50 @@
   html[data-theme="light"],
   html[data-theme="default"] {
     color-scheme: light;
-    --background: #f5f3fb;
-    --foreground: #211d32;
+    --background: #f5f5f5;
+    --foreground: #111;
     --surface: #fff;
-    --surface-foreground: #211d32;
-    --surface-secondary: #efedf7;
-    --surface-tertiary: #e6e2f1;
+    --surface-foreground: #111;
+    --surface-secondary: #eee;
+    --surface-tertiary: #e5e5e5;
     --overlay: #fff;
-    --overlay-foreground: #211d32;
-    --muted: #77738a;
-    --default: #e6e2f1;
-    --default-foreground: #211d32;
-    --accent: #5947e8;
+    --overlay-foreground: #111;
+    --muted: #6b6b6b;
+    --default: #e5e5e5;
+    --default-foreground: #111;
+    --accent: #111;
     --accent-foreground: #fff;
     --field-background: #fff;
-    --field-foreground: #211d32;
-    --field-placeholder: #89859a;
-    --border: #dcd8eb;
-    --separator: #e7e3f0;
-    --focus: #5947e8;
+    --field-foreground: #111;
+    --field-placeholder: #858585;
+    --border: #d9d9d9;
+    --separator: #e5e5e5;
+    --focus: #111;
     --radius: 0.625rem;
   }
 
   html.dark,
   html[data-theme="dark"] {
     color-scheme: dark;
-    --background: #11101a;
-    --foreground: #f5f2ff;
-    --surface: #191827;
-    --surface-foreground: #f5f2ff;
-    --surface-secondary: #222034;
-    --surface-tertiary: #2c2941;
-    --overlay: #201e31;
-    --overlay-foreground: #f5f2ff;
-    --muted: #a29db8;
-    --default: #2c2941;
-    --default-foreground: #f5f2ff;
-    --accent: #a99aff;
-    --accent-foreground: #171326;
-    --field-background: #191827;
-    --field-foreground: #f5f2ff;
-    --field-placeholder: #8f8aa5;
-    --border: #37334e;
-    --separator: #302c44;
-    --focus: #a99aff;
+    --background: #080808;
+    --foreground: #f5f5f5;
+    --surface: #121212;
+    --surface-foreground: #f5f5f5;
+    --surface-secondary: #1b1b1b;
+    --surface-tertiary: #242424;
+    --overlay: #151515;
+    --overlay-foreground: #f5f5f5;
+    --muted: #a0a0a0;
+    --default: #242424;
+    --default-foreground: #f5f5f5;
+    --accent: #f5f5f5;
+    --accent-foreground: #111;
+    --field-background: #121212;
+    --field-foreground: #f5f5f5;
+    --field-placeholder: #888;
+    --border: #303030;
+    --separator: #262626;
+    --focus: #f5f5f5;
     --radius: 0.625rem;
   }
 }

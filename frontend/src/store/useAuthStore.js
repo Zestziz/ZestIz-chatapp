@@ -95,7 +95,7 @@ export const useAuthStore = create((set, get) => ({
     const { notificationSettings } = get();
     if (!notificationSettings.enabled || !("Notification" in window) || Notification.permission !== "granted") return;
     try {
-      const notification = new Notification(title, { body, icon: "/favicon.svg" });
+      const notification = new Notification(title, { body, icon: "/zestiz-icon.png" });
       notification.onclick = () => {
         window.focus();
         notification.close();
