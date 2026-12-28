@@ -6,6 +6,7 @@ import { useChatStore } from "../../store/useChatStore";
 import { useAuthStore } from "../../store/useAuthStore";
 import { useSelectedConversation } from "../../hooks/useSelectedConversation";
 import { MessageAudio } from "./MessageAudio";
+import { EmojiPicker } from "./EmojiPicker";
 import { PollModal } from "./PollModal";
 
 const MAX_RECORDING_SECONDS = 300;
@@ -255,6 +256,19 @@ export function ChatComposer() {
     }, 0);
   };
 
+  const insertEmoji = (emoji) => {
+    const input = textAreaRef.current;
+    const start = input?.selectionStart ?? composerText.length;
+    const end = input?.selectionEnd ?? start;
+    const nextText = `${composerText.slice(0, start)}${emoji}${composerText.slice(end)}`;
+    setComposerText(nextText);
+    if (activeConversationId) dispatchTyping(activeConversationId, !!selectedGroup);
+    requestAnimationFrame(() => {
+      input?.focus();
+      input?.setSelectionRange(start + emoji.length, start + emoji.length);
+    });
+  };
+
   const handleComposerTextChange = (event) => {
     const value = event.target.value;
     setComposerText(value);
@@ -469,6 +483,8 @@ export function ChatComposer() {
           }}
           className="min-w-0 flex-1 rounded-[10px] border border-border bg-background text-sm shadow-none"
         />
+
+        <EmojiPicker onEmojiSelect={insertEmoji} />
 
         <Button
           variant="primary"
