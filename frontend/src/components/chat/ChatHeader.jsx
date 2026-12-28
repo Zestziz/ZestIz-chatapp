@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Avatar, Button } from "@heroui/react";
-import { BellIcon, BellOffIcon, ChevronLeftIcon, MoreHorizontalIcon, PinIcon, SearchIcon, Volume2Icon, VolumeXIcon, XIcon, MoreVertical, UserMinus, Ban, Trash2 } from "lucide-react";
-import { AppLogo } from "../AppLogo";
+import { BellIcon, ChevronLeftIcon, MoreHorizontalIcon, PinIcon, SearchIcon, Volume2Icon, VolumeXIcon, XIcon, UserMinus, Ban, Trash2 } from "lucide-react";
 import { AvatarWithOnlineIndicator } from "./AvatarWithOnlineIndicator";
 import { DeleteConversationModal } from "./DeleteConversationModal";
 
@@ -18,7 +17,6 @@ import { GroupDetailsModal } from "./GroupDetailsModal";
 import { PinnedMessagesPanel } from "./PinnedMessagesPanel";
 
 export function ChatHeader() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isMessageSearchOpen, setIsMessageSearchOpen] = useState(false);
   const [messageSearchInput, setMessageSearchInput] = useState("");
   const [messageSearchConversationId, setMessageSearchConversationId] = useState(null);
@@ -31,7 +29,6 @@ export function ChatHeader() {
   const notificationSettings = useAuthStore((state) => state.notificationSettings);
   const enableNotifications = useAuthStore((state) => state.enableNotifications);
   const setNotificationSettings = useAuthStore((state) => state.setNotificationSettings);
-  const [isNotificationMenuOpen, setIsNotificationMenuOpen] = useState(false);
   const [isGroupDetailsOpen, setIsGroupDetailsOpen] = useState(false);
   const [isPinnedOpen, setIsPinnedOpen] = useState(false);
   const [isUtilitiesOpen, setIsUtilitiesOpen] = useState(false);
@@ -95,7 +92,7 @@ export function ChatHeader() {
       }
     };
 
-    if (isMenuOpen) {
+    if (isUtilitiesOpen) {
       document.addEventListener("mousedown", handleClickOutside);
       document.addEventListener("touchstart", handleClickOutside);
     }
@@ -104,12 +101,12 @@ export function ChatHeader() {
       document.removeEventListener("mousedown", handleClickOutside);
       document.removeEventListener("touchstart", handleClickOutside);
     };
-  }, [isMenuOpen]);
+  }, [isUtilitiesOpen]);
 
   const handleBlock = async () => {
     const userId = selectedUser?._id || selectedUser?.id;
     if (!userId) return;
-    setIsMenuOpen(false);
+    setIsUtilitiesOpen(false);
     await blockUser(userId);
     useChatStore.getState().setSelectedUser(null);
     useChatStore.getState().setActiveConversationId(null);
@@ -118,7 +115,7 @@ export function ChatHeader() {
   const handleUnfriend = async () => {
     const userId = selectedUser?._id || selectedUser?.id;
     if (!userId) return;
-    setIsMenuOpen(false);
+    setIsUtilitiesOpen(false);
     await removeFriend(userId);
   };
 
@@ -137,140 +134,57 @@ export function ChatHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-10 flex min-h-16 shrink-0 items-center gap-1 border-b border-border/70 bg-background/90 px-2 py-2 backdrop-blur-md sm:gap-2 sm:px-4">
+    <header className="sticky top-0 z-20 flex min-h-[68px] shrink-0 items-center gap-2 border-b border-border bg-surface px-3 sm:gap-3 sm:px-5">
       {activeConversation && !isLargeScreen ? (
         <Button
           variant="ghost"
-          size="sm"
+          size="md"
           isIconOnly
-          className="shrink-0"
+          className="size-10 shrink-0 rounded-[9px]"
+          aria-label="Back to conversations"
           onPress={() => setActiveConversationId(null)}
         >
-          <ChevronLeftIcon className="size-6" strokeWidth={2.25} />
+          <ChevronLeftIcon className="size-5" strokeWidth={2} />
         </Button>
       ) : null}
 
       {activeConversation ? (
-        <button type="button" className="flex min-w-0 flex-1 items-center gap-2 text-left" onClick={() => activeConversation.isGroup && setIsGroupDetailsOpen(true)}>
+        <button type="button" className="flex min-w-0 flex-1 items-center gap-3 rounded-[9px] py-1 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" onClick={() => activeConversation.isGroup && setIsGroupDetailsOpen(true)}>
           <AvatarWithOnlineIndicator isOnline={!activeConversation.isGroup && (activeConversation.peer.isOnline ?? false)}>
-            <Avatar className="size-9 shrink-0 ring-1 ring-border/60">
+            <Avatar className="size-10 shrink-0">
               <Avatar.Image
                 alt={activeConversation.peer.name}
                 src={activeConversation.peer.avatarUrl}
               />
-              <Avatar.Fallback className="text-sm font-medium">
+              <Avatar.Fallback className="bg-surface-secondary text-sm font-semibold">
                 {activeConversation.peer.initials}
               </Avatar.Fallback>
             </Avatar>
           </AvatarWithOnlineIndicator>
 
           <div className="min-w-0 flex-1 text-left">
-            <p className="truncate text-[15px] font-semibold leading-tight">
+            <p className="truncate text-[14px] font-semibold leading-tight">
               {activeConversation.peer.name}
             </p>
-            <p className="truncate text-xs text-muted">
+            <p className="mt-1 truncate text-[11px] text-muted">
               {activeConversation.isGroup ? `${selectedGroup?.members?.length || activeConversation.peer.memberCount || 0} members` : activeConversation.peer.isOnline ? (
-                <span className="font-medium text-success">Online</span>
+                <span className="font-medium text-success">Available now</span>
               ) : formatLastSeen(activeConversation.peer.lastSeen)}
             </p>
           </div>
         </button>
       ) : (
-        <div className="flex flex-1 items-center gap-2.5 sm:text-left">
-          <AppLogo size={36} className="rounded-[9px]" />
-          <div className="flex-1 text-center sm:text-left">
-            <p className="truncate text-[13px] font-medium text-muted">Select a conversation</p>
-          </div>
+        <div className="min-w-0 flex-1 py-2">
+          <p className="truncate font-serif text-[20px] leading-tight tracking-[-0.03em]">Messages</p>
+          <p className="mt-1 truncate text-[11px] text-muted">A quieter place to catch up</p>
         </div>
       )}
 
-      <div className="ml-auto flex min-w-0 shrink-0 items-center justify-end gap-0.5 sm:gap-1">
-        <div className="relative hidden min-[640px]:block">
-          <Button variant="ghost" size="sm" isIconOnly aria-label="Notification settings" onPress={() => setIsNotificationMenuOpen((open) => !open)}>
-            {notificationSettings.enabled ? <BellIcon className="size-5" /> : <BellOffIcon className="size-5" />}
-          </Button>
-          {isNotificationMenuOpen ? (
-            <div className="absolute right-0 top-10 z-50 w-64 rounded-xl border border-border bg-background p-3 shadow-xl">
-              <p className="mb-2 text-sm font-semibold">Notifications</p>
-              <Button className="mb-2 w-full" size="sm" variant={notificationSettings.enabled ? "flat" : "primary"} onPress={async () => {
-                if (notificationSettings.enabled) setNotificationSettings({ ...notificationSettings, enabled: false });
-                else await enableNotifications();
-              }}>
-                {notificationSettings.enabled ? "Notifications on" : "Enable notifications"}
-              </Button>
-              <label className="flex items-center justify-between py-1 text-xs text-muted">Messages<input type="checkbox" checked={notificationSettings.messages} onChange={(event) => setNotificationSettings({ ...notificationSettings, messages: event.target.checked })} /></label>
-              <label className="flex items-center justify-between py-1 text-xs text-muted">Friend requests<input type="checkbox" checked={notificationSettings.friendRequests} onChange={(event) => setNotificationSettings({ ...notificationSettings, friendRequests: event.target.checked })} /></label>
-            </div>
-          ) : null}
-        </div>
-        <div className="relative min-[640px]:hidden">
-          <Button variant="ghost" size="sm" isIconOnly aria-label="More conversation settings" onPress={() => setIsUtilitiesOpen((open) => !open)}>
-            <MoreHorizontalIcon className="size-5" aria-hidden />
-          </Button>
-          {isUtilitiesOpen ? <div className="fixed right-2 top-16 z-50 flex w-[calc(100vw-1rem)] max-w-sm flex-col gap-2 rounded-xl border border-border bg-background p-3 shadow-xl">
-            <p className="px-1 text-xs font-semibold uppercase tracking-wider text-muted">Conversation settings</p>
-            <Button className="w-full justify-start" size="sm" variant="flat" onPress={async () => { if (notificationSettings.enabled) setNotificationSettings({ ...notificationSettings, enabled: false }); else await enableNotifications(); }}><BellIcon className="size-4" /> {notificationSettings.enabled ? "Notifications on" : "Enable notifications"}</Button>
-            <div className="flex items-center justify-between rounded-lg border border-border px-2 py-1.5 text-xs text-muted"><span>Appearance</span><ThemeToggle /></div>
-            <div className="flex items-center justify-between rounded-lg border border-border px-2 py-1.5 text-xs text-muted"><span>Accent</span><ThemePresetPicker /></div>
-            <div className="flex items-center justify-between rounded-lg border border-border px-2 py-1.5 text-xs text-muted"><span>Backdrop</span><WallpaperPicker /></div>
-            <Button variant="flat" size="sm" className="w-full justify-start" onPress={() => setSoundEnabled(!isSoundEnabled)}>{isSoundEnabled ? <Volume2Icon className="size-4" /> : <VolumeXIcon className="size-4" />} Sound {isSoundEnabled ? "on" : "off"}</Button>
-          </div> : null}
-        </div>
-        {activeConversation && !activeConversation.isGroup && (
-          <div ref={menuRef}>
-            <Button
-              variant="ghost"
-              size="sm"
-              isIconOnly
-              className="shrink-0"
-              onClick={() => setIsMenuOpen((prev) => !prev)}
-              aria-label="More options"
-            >
-              <MoreVertical className="size-5.5" strokeWidth={2} />
-            </Button>
-
-            {isMenuOpen && (
-              <div className="absolute right-4 top-14 z-50 w-48 bg-zinc-900 border border-zinc-800 rounded-xl shadow-2xl p-1.5 flex flex-col gap-1">
-                {isFriend && (
-                  <button
-                    type="button"
-                    onClick={handleUnfriend}
-                    className="flex items-center gap-2 px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800 rounded-lg cursor-pointer transition-colors"
-                  >
-                    <UserMinus className="size-4" />
-                    <span>Unfriend</span>
-                  </button>
-                )}
-
-                <button
-                  type="button"
-                  onClick={handleBlock}
-                  className="flex items-center gap-2 px-3 py-2 text-sm text-red-400 hover:bg-red-500/10 rounded-lg cursor-pointer transition-colors"
-                >
-                  <Ban className="size-4" />
-                  <span>Block User</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsMenuOpen(false);
-                    setIsDeleteModalOpen(true);
-                  }}
-                  className="flex items-center gap-2 px-3 py-2 text-sm text-red-400 hover:bg-red-500/10 rounded-lg cursor-pointer transition-colors"
-                >
-                  <Trash2 className="size-4" />
-                  <span>Delete Conversation</span>
-                </button>
-              </div>
-            )}
-          </div>
-        )}
-
+      <div className="ml-auto flex shrink-0 items-center gap-1">
         {activeConversation ? (
           <div className="relative">
-            <Button variant="ghost" size="sm" isIconOnly aria-label="Pinned messages" onPress={() => { setIsPinnedOpen((open) => !open); if (!isPinnedOpen) getPinnedMessages(activeConversation.id); }}>
-              <PinIcon className="size-5" aria-hidden />
+            <Button variant="ghost" size="md" isIconOnly className="size-10 rounded-[9px]" aria-label="Pinned messages" title="Pinned messages" onPress={() => { setIsPinnedOpen((open) => !open); if (!isPinnedOpen) getPinnedMessages(activeConversation.id); }}>
+              <PinIcon className="size-[17px]" aria-hidden />
             </Button>
             {isPinnedOpen ? <PinnedMessagesPanel onClose={() => setIsPinnedOpen(false)} /> : null}
           </div>
@@ -279,54 +193,59 @@ export function ChatHeader() {
         {activeConversation ? (
           <Button
             variant="ghost"
-            size="sm"
+            size="md"
             isIconOnly
-            className="shrink-0"
+            className="size-10 rounded-[9px]"
             aria-label="Search messages"
+            title="Search messages"
             onPress={() => {
               setMessageSearchInput("");
               setMessageSearchConversationId(activeConversation.id);
               setIsMessageSearchOpen(true);
             }}
           >
-            <SearchIcon className="size-5" aria-hidden />
+            <SearchIcon className="size-[17px]" aria-hidden />
           </Button>
         ) : null}
 
-        <div className="hidden min-[640px]:contents">
-          <WallpaperPicker />
-          <ThemePresetPicker />
+        <div className="relative" ref={menuRef}>
+          <Button variant="ghost" size="md" isIconOnly className={`size-10 rounded-[9px] ${isUtilitiesOpen ? "bg-background" : ""}`} aria-label="More options" title="More options" aria-expanded={isUtilitiesOpen} onPress={() => setIsUtilitiesOpen((open) => !open)}>
+            <MoreHorizontalIcon className="size-[19px]" aria-hidden />
+          </Button>
+          {isUtilitiesOpen ? (
+            <div className="absolute right-0 top-[calc(100%+8px)] z-50 flex max-h-[min(75dvh,36rem)] w-[min(20rem,calc(100vw-1.5rem))] flex-col gap-1 overflow-y-auto rounded-[12px] border border-border bg-overlay p-2 shadow-[0_18px_42px_-22px_rgba(25,32,25,0.38)]">
+              <p className="px-2 pb-1 pt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">Preferences</p>
+              <Button className="w-full justify-start rounded-[8px]" size="sm" variant="flat" onPress={async () => { if (notificationSettings.enabled) setNotificationSettings({ ...notificationSettings, enabled: false }); else await enableNotifications(); }}>
+                <BellIcon className="size-4" aria-hidden />
+                {notificationSettings.enabled ? "Notifications on" : "Turn on notifications"}
+              </Button>
+              <label className="flex min-h-9 items-center justify-between rounded-[8px] px-2 text-xs text-muted hover:bg-background">
+                Messages<input type="checkbox" className="accent-accent" checked={notificationSettings.messages} onChange={(event) => setNotificationSettings({ ...notificationSettings, messages: event.target.checked })} />
+              </label>
+              <label className="flex min-h-9 items-center justify-between rounded-[8px] px-2 text-xs text-muted hover:bg-background">
+                Friend requests<input type="checkbox" className="accent-accent" checked={notificationSettings.friendRequests} onChange={(event) => setNotificationSettings({ ...notificationSettings, friendRequests: event.target.checked })} />
+              </label>
+              <Button variant="flat" size="sm" className="w-full justify-start rounded-[8px]" aria-pressed={isSoundEnabled} onPress={() => setSoundEnabled(!isSoundEnabled)}>
+                {isSoundEnabled ? <Volume2Icon className="size-4" aria-hidden /> : <VolumeXIcon className="size-4" aria-hidden />}
+                Message sounds {isSoundEnabled ? "on" : "off"}
+              </Button>
+              <div className="my-1 border-t border-border" />
+              <div className="grid grid-cols-3 gap-1">
+                <div className="flex flex-col items-center gap-1 rounded-[8px] bg-background px-1 py-2 text-[10px] text-muted"><span>Theme</span><ThemeToggle /></div>
+                <div className="flex flex-col items-center gap-1 rounded-[8px] bg-background px-1 py-2 text-[10px] text-muted"><span>Accent</span><ThemePresetPicker /></div>
+                <div className="flex flex-col items-center gap-1 rounded-[8px] bg-background px-1 py-2 text-[10px] text-muted"><span>Backdrop</span><WallpaperPicker /></div>
+              </div>
+              {activeConversation && !activeConversation.isGroup ? (
+                <>
+                  <div className="my-1 border-t border-border" />
+                  {isFriend ? <button type="button" onClick={handleUnfriend} className="flex min-h-9 items-center gap-2 rounded-[8px] px-2.5 text-left text-sm text-foreground transition hover:bg-background"><UserMinus className="size-4" />Remove friend</button> : null}
+                  <button type="button" onClick={handleBlock} className="flex min-h-9 items-center gap-2 rounded-[8px] px-2.5 text-left text-sm text-danger transition hover:bg-danger/10"><Ban className="size-4" />Block person</button>
+                  <button type="button" onClick={() => { setIsUtilitiesOpen(false); setIsDeleteModalOpen(true); }} className="flex min-h-9 items-center gap-2 rounded-[8px] px-2.5 text-left text-sm text-danger transition hover:bg-danger/10"><Trash2 className="size-4" />Clear conversation</button>
+                </>
+              ) : null}
+            </div>
+          ) : null}
         </div>
-
-        <div className="hidden min-[640px]:contents"><ThemeToggle /></div>
-
-        <Button
-          variant="ghost"
-          size="sm"
-          isIconOnly
-          className="hidden shrink-0 min-[640px]:inline-flex"
-          aria-pressed={isSoundEnabled}
-          onPress={() => setSoundEnabled(!isSoundEnabled)}
-        >
-          {isSoundEnabled ? (
-            <Volume2Icon className="size-5.5" strokeWidth={2} aria-hidden />
-          ) : (
-            <VolumeXIcon className="size-5.5" strokeWidth={2} aria-hidden />
-          )}
-        </Button>
-
-        {activeConversation ? (
-          <Button
-            variant="ghost"
-            size="sm"
-            isIconOnly
-            className="shrink-0"
-            aria-label="Close chat"
-            onPress={() => setActiveConversationId(null)}
-          >
-            <XIcon className="size-5.5" strokeWidth={2} aria-hidden />
-          </Button>
-        ) : null}
       </div>
 
       {isSearchVisible && activeConversation ? (

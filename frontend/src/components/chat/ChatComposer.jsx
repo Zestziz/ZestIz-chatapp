@@ -317,7 +317,7 @@ export function ChatComposer() {
   };
 
   return (
-    <footer className="relative shrink-0 border-t border-border/70 bg-background/90 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur-md sm:px-4">
+    <footer className="relative shrink-0 border-t border-border bg-surface px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:px-5 sm:pt-4">
       {editingMessage ? (
         <div className="mx-auto mb-2 flex items-center gap-2 rounded-xl border border-border bg-surface px-3 py-2">
           <div className="min-w-0 flex-1 border-l-2 border-accent pl-2">
@@ -421,7 +421,8 @@ export function ChatComposer() {
           </Button>
         </div>
       ) : (
-        <div className="mx-auto flex w-full max-w-4xl items-end gap-1 px-0 sm:gap-2">
+        <>
+        <div className="mx-auto flex w-full max-w-4xl items-end gap-2">
         <input
           ref={mediaInputRef}
           type="file"
@@ -432,58 +433,31 @@ export function ChatComposer() {
           aria-hidden
           onChange={handleMediaPick}
         />
-        <div className="relative min-[480px]:hidden">
+        <div className="relative shrink-0">
           <Button
             variant="ghost"
+            size="md"
             isIconOnly
             isDisabled={isSendingMedia || Boolean(editingMessage)}
-            className="size-10 shrink-0 touch-manipulation self-end text-accent"
+            className={`size-10 shrink-0 touch-manipulation self-end rounded-[9px] border border-border text-muted hover:text-accent ${isAttachmentMenuOpen ? "bg-background text-accent" : ""}`}
             aria-label="Add attachment"
+            aria-expanded={isAttachmentMenuOpen}
             onPress={() => setIsAttachmentMenuOpen((open) => !open)}
           >
-            <PlusIcon className="size-5" strokeWidth={2.25} />
+            <PlusIcon className="size-[18px]" strokeWidth={1.9} />
           </Button>
-          {isAttachmentMenuOpen ? <div className="absolute bottom-12 left-0 z-40 flex min-w-36 flex-col gap-1 rounded-xl border border-border bg-background p-1.5 shadow-xl">
-            <button type="button" className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm hover:bg-accent-soft" onClick={() => handleAttachmentAction("media")}><ImageIcon className="size-4 text-accent" /> Photo or video</button>
-            <button type="button" className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm hover:bg-accent-soft" onClick={() => handleAttachmentAction("voice")}><MicIcon className="size-4 text-accent" /> Voice message</button>
-            <button type="button" className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm hover:bg-accent-soft" onClick={() => handleAttachmentAction("poll")}><BarChart3Icon className="size-4 text-accent" /> Poll</button>
+          {isAttachmentMenuOpen ? <div className="absolute bottom-[calc(100%+8px)] left-0 z-40 flex min-w-44 flex-col gap-0.5 rounded-[10px] border border-border bg-overlay p-1.5 shadow-[0_14px_32px_-18px_rgba(25,32,25,0.38)]">
+            <button type="button" className="flex min-h-9 items-center gap-2.5 rounded-[7px] px-2.5 text-left text-xs font-medium hover:bg-background" onClick={() => handleAttachmentAction("media")}><ImageIcon className="size-4 text-accent" /> Photo or video</button>
+            <button type="button" className="flex min-h-9 items-center gap-2.5 rounded-[7px] px-2.5 text-left text-xs font-medium hover:bg-background" onClick={() => handleAttachmentAction("voice")}><MicIcon className="size-4 text-accent" /> Voice message</button>
+            <button type="button" className="flex min-h-9 items-center gap-2.5 rounded-[7px] px-2.5 text-left text-xs font-medium hover:bg-background" onClick={() => handleAttachmentAction("poll")}><BarChart3Icon className="size-4 text-accent" /> Create a poll</button>
           </div> : null}
         </div>
-        <Button
-          variant="ghost"
-          isIconOnly
-          isDisabled={isSendingMedia || Boolean(editingMessage)}
-          className="hidden size-10 shrink-0 touch-manipulation self-end text-accent min-[480px]:inline-flex"
-          aria-label="Choose photo or video"
-          onPress={() => mediaInputRef.current?.click()}
-        >
-          <ImageIcon className="size-5 sm:size-6" strokeWidth={2} />
-        </Button>
-        <Button
-          variant="ghost"
-          isIconOnly
-          isDisabled={isSendingMedia || Boolean(editingMessage)}
-          className="hidden size-10 shrink-0 touch-manipulation self-end text-accent min-[640px]:inline-flex"
-          aria-label="Record voice message"
-          onPress={startRecording}
-        >
-          <MicIcon className="size-5" strokeWidth={2} />
-        </Button>
-        <Button
-          variant="ghost"
-          isIconOnly
-          isDisabled={isSendingMedia || Boolean(editingMessage)}
-          className="hidden size-10 shrink-0 touch-manipulation self-end text-accent min-[640px]:inline-flex"
-          aria-label="Create poll"
-          onPress={() => setIsPollOpen(true)}
-        >
-          <BarChart3Icon className="size-5" strokeWidth={2} />
-        </Button>
         <TextArea
           ref={textAreaRef}
           fullWidth
           variant="secondary"
-          placeholder="iMessage"
+          placeholder="Write a message…"
+          aria-label="Write a message"
           rows={1}
           value={composerText}
           onChange={handleComposerTextChange}
@@ -493,20 +467,25 @@ export function ChatComposer() {
               handleSend();
             }
           }}
-          className="min-w-0 flex-1 rounded-[14px]"
+          className="min-w-0 flex-1 rounded-[10px] border border-border bg-background text-sm shadow-none"
         />
 
         <Button
           variant="primary"
-          isIconOnly
+          size="md"
           isDisabled={!composerText.trim()}
+          className="h-10 shrink-0 gap-2 rounded-[9px] px-3.5 font-semibold"
+          aria-label={editingMessage ? "Save message" : "Send message"}
           onPress={handleSend}
           onMouseDown={(e) => e.preventDefault()}
           onTouchStart={(e) => e.preventDefault()}
         >
-          <SendHorizontalIcon className="size-5" />
+          <SendHorizontalIcon className="size-4" aria-hidden />
+          <span className="hidden text-xs sm:inline">{editingMessage ? "Save" : "Send"}</span>
         </Button>
         </div>
+        <p className="mx-auto mt-2 hidden w-full max-w-4xl text-[10px] text-muted sm:block">Enter to send <span aria-hidden>·</span> Shift + Enter for a new line</p>
+        </>
       )}
       {isPollOpen ? <PollModal onClose={() => setIsPollOpen(false)} onCreate={handleCreatePoll} /> : null}
     </footer>

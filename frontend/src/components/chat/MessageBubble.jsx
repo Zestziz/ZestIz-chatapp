@@ -257,10 +257,10 @@ export const MessageBubble = memo(function MessageBubble({ message, onReply, onN
           } ${
             hasPoll
               ? "w-full max-w-[min(90vw,24rem)] sm:max-w-[min(85vw,26rem)]"
-              : `w-fit max-w-[80%] rounded-[18px] px-3 py-2 text-[14px] leading-relaxed sm:max-w-[70%] sm:px-3.5 ${
+              : `w-fit max-w-[82%] rounded-[14px] px-3.5 py-2.5 text-[13px] leading-[1.55] sm:max-w-[70%] sm:px-4 ${
                   isOwnMessage
-                    ? "rounded-br-md bg-accent text-accent-foreground"
-                    : "rounded-bl-md bg-surface"
+                    ? "rounded-br-[4px] bg-accent text-accent-foreground"
+                    : "rounded-bl-[4px] border border-border bg-surface text-foreground"
                 }`
           }`}
         >
