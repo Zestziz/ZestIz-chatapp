@@ -195,20 +195,20 @@ export function GroupDetailsModal({ group, onClose }) {
     >
       {/* Modal Shell */}
       <section
-        className="flex flex-col w-full h-[100dvh] sm:h-auto sm:max-h-[85vh] sm:max-w-md bg-zinc-950/95 sm:border sm:border-zinc-800 rounded-none sm:rounded-2xl shadow-2xl overflow-hidden pb-safe text-zinc-100"
+        className="flex flex-col w-full h-[100dvh] sm:h-auto sm:max-h-[85vh] sm:max-w-md bg-overlay sm:border sm:border-border rounded-none sm:rounded-2xl shadow-2xl overflow-hidden pb-safe text-foreground"
         role="dialog"
         aria-modal="true"
       >
         {/* TIER 1: Fixed Header */}
-        <header className="shrink-0 p-4 sm:p-5 border-b border-zinc-800/80 bg-zinc-950/80 space-y-4">
+        <header className="shrink-0 p-4 sm:p-5 border-b border-border bg-surface space-y-4">
           {/* Top Row: Title & Close Button */}
           <div className="flex items-center justify-between">
-            <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">Group Info</h2>
+            <h2 className="text-base sm:text-lg font-bold text-foreground tracking-tight">Group Info</h2>
             <Button
               variant="ghost"
               size="sm"
               isIconOnly
-              className="rounded-full text-zinc-400 hover:text-white hover:bg-zinc-800 size-8"
+              className="rounded-full text-muted hover:text-foreground hover:bg-surface-secondary size-8"
               aria-label="Close"
               onPress={onClose}
             >
@@ -217,11 +217,11 @@ export function GroupDetailsModal({ group, onClose }) {
           </div>
 
           {/* Group Avatar & Name Card */}
-          <div className="flex items-center gap-3.5 bg-zinc-900/60 p-3 rounded-xl border border-zinc-800/60">
+          <div className="flex items-center gap-3.5 bg-surface p-3 rounded-xl border border-border">
             <div className="relative shrink-0 group">
-              <Avatar className="size-14 ring-2 ring-zinc-700 shadow-md">
+              <Avatar className="size-14 ring-2 ring-border shadow-md">
                 <Avatar.Image alt={group.name} src={imagePreview || group.profilePic} />
-                <Avatar.Fallback className="text-base font-bold bg-zinc-800 text-white">
+                <Avatar.Fallback className="text-base font-bold bg-surface-secondary text-foreground">
                   {getInitials(group.name)}
                 </Avatar.Fallback>
               </Avatar>
@@ -241,13 +241,13 @@ export function GroupDetailsModal({ group, onClose }) {
                     onChange={(e) => setName(e.target.value)}
                     maxLength={80}
                     placeholder="Group name"
-                    className="w-full font-bold text-sm bg-zinc-950 border border-zinc-700/80 rounded-lg px-2.5 py-1 text-white placeholder:text-zinc-500 focus:outline-none focus:border-cyan-500"
+                    className="w-full font-bold text-sm bg-background border border-border rounded-lg px-2.5 py-1 text-foreground placeholder:text-muted focus:outline-none focus:border-accent"
                   />
                   {(name !== group.name || image) && (
                     <Button
                       size="sm"
                       variant="primary"
-                      className="shrink-0 font-semibold text-xs bg-cyan-500 hover:bg-cyan-600 text-black px-2.5 h-7"
+                      className="shrink-0 font-semibold text-xs bg-accent hover:bg-accent-hover text-accent-foreground px-2.5 h-7"
                       isDisabled={isSaving}
                       onPress={handleSaveDetails}
                     >
@@ -256,9 +256,9 @@ export function GroupDetailsModal({ group, onClose }) {
                   )}
                 </div>
               ) : (
-                <h3 className="font-bold text-sm text-white truncate">{group.name}</h3>
+                <h3 className="font-bold text-sm text-foreground truncate">{group.name}</h3>
               )}
-              <p className="text-xs text-zinc-400">
+              <p className="text-xs text-muted">
                 {group.members?.length || 0} members · <span className="text-emerald-400 font-medium">{onlineCount} online</span>
               </p>
             </div>
@@ -268,7 +268,7 @@ export function GroupDetailsModal({ group, onClose }) {
           {isAdmin && (
             <Button
               variant="flat"
-              className="w-full justify-center gap-2 text-xs font-semibold h-8 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 hover:bg-cyan-500/20"
+              className="w-full justify-center gap-2 text-xs font-semibold h-8 rounded-lg bg-accent-soft text-accent border border-accent/20 hover:bg-accent-soft-hover"
               onPress={() => setIsAddMemberOpen((prev) => !prev)}
             >
               <UserPlusIcon className="size-3.5" />
@@ -278,13 +278,13 @@ export function GroupDetailsModal({ group, onClose }) {
 
           {/* Expandable Add Member Drawer */}
           {isAddMemberOpen && (
-            <div className="rounded-xl border border-cyan-500/30 bg-zinc-900/90 p-3 space-y-2 animate-in fade-in duration-150">
-              <p className="text-xs font-semibold text-cyan-400">Select a connected friend:</p>
+            <div className="rounded-xl border border-accent/30 bg-surface p-3 space-y-2 animate-in fade-in duration-150">
+              <p className="text-xs font-semibold text-accent">Select a connected friend:</p>
               <div className="flex gap-2">
                 <select
                   value={selectedFriendToAdd}
                   onChange={(e) => setSelectedFriendToAdd(e.target.value)}
-                  className="flex-1 rounded-lg border border-zinc-700 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-cyan-500"
+                  className="flex-1 rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs text-foreground focus:outline-none focus:border-accent"
                 >
                   <option value="">Choose a friend...</option>
                   {availableFriends.map((friend) => (
@@ -296,7 +296,7 @@ export function GroupDetailsModal({ group, onClose }) {
                 <Button
                   size="sm"
                   variant="primary"
-                  className="text-xs font-semibold bg-cyan-500 text-black hover:bg-cyan-600 px-3 h-8"
+                  className="text-xs font-semibold bg-accent text-accent-foreground hover:bg-accent-hover px-3 h-8"
                   isDisabled={!selectedFriendToAdd}
                   onPress={handleAddMember}
                 >
@@ -304,26 +304,26 @@ export function GroupDetailsModal({ group, onClose }) {
                 </Button>
               </div>
               {availableFriends.length === 0 && (
-                <p className="text-[11px] text-zinc-500">No additional connected friends available to add.</p>
+                <p className="text-[11px] text-muted">No additional connected friends available to add.</p>
               )}
             </div>
           )}
 
           {/* Search Members Bar */}
           <div className="relative flex items-center">
-            <SearchIcon className="absolute left-3 size-3.5 text-zinc-400 pointer-events-none" />
+            <SearchIcon className="absolute left-3 size-3.5 text-muted pointer-events-none" />
             <input
               type="text"
               placeholder="Search members..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-xl border border-zinc-800 bg-zinc-900/80 pl-8 pr-8 py-1.5 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-cyan-500"
+              className="w-full rounded-xl border border-border bg-surface pl-8 pr-8 py-1.5 text-xs text-foreground placeholder:text-muted focus:outline-none focus:border-accent"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="absolute right-2.5 text-zinc-400 hover:text-white"
+                className="absolute right-2.5 text-muted hover:text-foreground"
               >
                 <XIcon className="size-3.5" />
               </button>
@@ -333,11 +333,11 @@ export function GroupDetailsModal({ group, onClose }) {
 
         {/* TIER 2: Scrollable Content Body (The ONLY scrolling container) */}
         <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-2.5">
-          <div className="flex items-center justify-between text-xs font-semibold text-zinc-400 px-1">
+          <div className="flex items-center justify-between text-xs font-semibold text-muted px-1">
             <span>MEMBERS ({filteredMembers.length})</span>
           </div>
 
-          <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/40 divide-y divide-zinc-800/50 overflow-hidden">
+          <div className="rounded-xl border border-border bg-surface-secondary divide-y divide-border/50 overflow-hidden">
             {filteredMembers.map((member) => {
               const memberIsOwner = String(member._id) === String(group.ownerId);
               const memberIsAdmin = group.admins?.some((id) => String(id) === String(member._id));
@@ -353,34 +353,34 @@ export function GroupDetailsModal({ group, onClose }) {
               return (
                 <div
                   key={member._id}
-                  className="flex items-center justify-between p-2.5 sm:p-3 hover:bg-zinc-800/40 transition gap-2"
+                  className="flex items-center justify-between p-2.5 sm:p-3 hover:bg-surface-secondary transition gap-2"
                 >
                   {/* User Profile View */}
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className="relative shrink-0">
-                      <Avatar className="size-9 ring-1 ring-zinc-700">
+                      <Avatar className="size-9 ring-1 ring-border">
                         <Avatar.Image alt={member.fullName} src={member.profilePic} />
-                        <Avatar.Fallback className="text-xs font-semibold bg-zinc-800 text-white">
+                        <Avatar.Fallback className="text-xs font-semibold bg-surface-secondary text-foreground">
                           {getInitials(member.fullName)}
                         </Avatar.Fallback>
                       </Avatar>
                       {isOnline && (
-                        <span className="absolute bottom-0 right-0 size-2.5 rounded-full bg-emerald-500 ring-2 ring-zinc-950" />
+                        <span className="absolute bottom-0 right-0 size-2.5 rounded-full bg-emerald-500 ring-2 ring-surface" />
                       )}
                     </div>
 
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <span className="truncate text-xs sm:text-sm font-semibold text-white">
+                        <span className="truncate text-xs sm:text-sm font-semibold text-foreground">
                           {member.fullName}
                         </span>
                         {isSelf && (
-                          <span className="text-[10px] font-medium text-zinc-400 bg-zinc-800 px-1 py-0.2 rounded border border-zinc-700">
+                          <span className="text-[10px] font-medium text-muted bg-surface-secondary px-1 py-0.2 rounded border border-border">
                             You
                           </span>
                         )}
                       </div>
-                      <span className="block truncate text-[11px] text-zinc-400">
+                      <span className="block truncate text-[11px] text-muted">
                         @{member.username || "user"}
                       </span>
                     </div>
@@ -395,12 +395,12 @@ export function GroupDetailsModal({ group, onClose }) {
                         Owner
                       </span>
                     ) : memberIsAdmin ? (
-                      <span className="flex items-center gap-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 px-2 py-0.5 text-[10px] font-bold text-cyan-400">
-                        <ShieldIcon className="size-3 text-cyan-400" />
+                      <span className="flex items-center gap-1 rounded-full bg-accent-soft border border-accent/20 px-2 py-0.5 text-[10px] font-bold text-accent">
+                        <ShieldIcon className="size-3 text-accent" />
                         Admin
                       </span>
                     ) : (
-                      <span className="rounded-full bg-zinc-800/80 px-2 py-0.5 text-[10px] font-medium text-zinc-400 border border-zinc-700/50">
+                      <span className="rounded-full bg-surface-secondary px-2 py-0.5 text-[10px] font-medium text-muted border border-border">
                         Member
                       </span>
                     )}
@@ -410,7 +410,7 @@ export function GroupDetailsModal({ group, onClose }) {
                       <button
                         ref={(el) => (actionButtonRefs.current[member._id] = el)}
                         type="button"
-                        className="size-7 flex items-center justify-center rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition"
+                        className="size-7 flex items-center justify-center rounded-lg text-muted hover:text-foreground hover:bg-surface-secondary transition"
                         onClick={(e) => toggleMenu(member, e)}
                         aria-label={`Manage ${member.fullName}`}
                       >
@@ -423,13 +423,13 @@ export function GroupDetailsModal({ group, onClose }) {
             })}
 
             {filteredMembers.length === 0 && (
-              <p className="p-4 text-center text-xs text-zinc-500">No members match "{searchQuery}"</p>
+              <p className="p-4 text-center text-xs text-muted">No members match "{searchQuery}"</p>
             )}
           </div>
         </div>
 
         {/* TIER 3: Fixed Footer */}
-        <footer className="shrink-0 p-4 border-t border-zinc-800/80 bg-zinc-950/60 space-y-2.5">
+        <footer className="shrink-0 p-4 border-t border-border bg-surface space-y-2.5">
           {/* Transfer Ownership Card (Owner Only) */}
           {isOwner && group.members?.length > 1 && (
             <Button
@@ -447,7 +447,7 @@ export function GroupDetailsModal({ group, onClose }) {
             <Button
               variant="ghost"
               size="sm"
-              className="flex-1 font-semibold text-xs border border-zinc-800 hover:bg-zinc-800 text-zinc-300 h-9 rounded-lg"
+              className="flex-1 font-semibold text-xs border border-border hover:bg-surface-secondary text-foreground h-9 rounded-lg"
               onPress={onClose}
             >
               Close
@@ -456,7 +456,7 @@ export function GroupDetailsModal({ group, onClose }) {
             <Button
               variant="danger"
               size="sm"
-              className="flex-1 font-semibold text-xs bg-red-600 hover:bg-red-700 text-white h-9 rounded-lg"
+              className="flex-1 font-semibold text-xs bg-red-600 hover:bg-red-700 text-foreground h-9 rounded-lg"
               onPress={() => setIsLeaveConfirmOpen(true)}
             >
               <LogOutIcon className="size-3.5 mr-1.5" />
@@ -479,7 +479,7 @@ export function GroupDetailsModal({ group, onClose }) {
                   top: `${activeMenu.position.top}px`,
                   right: `${activeMenu.position.right}px`,
                 }}
-                className="z-[9999] w-48 rounded-xl border border-zinc-800 bg-zinc-900/95 backdrop-blur-md p-1 shadow-2xl animate-in fade-in zoom-in-95 duration-100 text-zinc-200"
+                className="z-[9999] w-48 rounded-xl border border-border bg-overlay backdrop-blur-md p-1 shadow-2xl animate-in fade-in zoom-in-95 duration-100 text-foreground"
               >
                 {(() => {
                   const targetIsAdmin = group.admins?.some((id) => String(id) === String(activeMenu.member._id));
@@ -488,7 +488,7 @@ export function GroupDetailsModal({ group, onClose }) {
                       {/* Toggle Admin */}
                       <button
                         type="button"
-                        className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium hover:bg-zinc-800 transition text-zinc-200"
+                        className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium hover:bg-surface-secondary transition text-foreground"
                         onClick={() => handleToggleAdminRole(activeMenu.member, targetIsAdmin)}
                       >
                         {targetIsAdmin ? (
@@ -498,7 +498,7 @@ export function GroupDetailsModal({ group, onClose }) {
                           </>
                         ) : (
                           <>
-                            <ShieldCheckIcon className="size-3.5 text-cyan-400" />
+                            <ShieldCheckIcon className="size-3.5 text-accent" />
                             Make Admin
                           </>
                         )}
@@ -528,19 +528,19 @@ export function GroupDetailsModal({ group, onClose }) {
         {pendingRemoval &&
           createPortal(
             <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/75 backdrop-blur-xs p-4">
-              <div className="w-full max-w-xs rounded-2xl border border-zinc-800 bg-zinc-950 p-4 shadow-2xl space-y-3 animate-in fade-in zoom-in-95">
+              <div className="w-full max-w-xs rounded-2xl border border-border bg-background p-4 shadow-2xl space-y-3 animate-in fade-in zoom-in-95">
                 <div className="flex items-center gap-2 text-red-400 font-bold text-sm">
                   <ShieldAlertIcon className="size-5" />
                   Remove Member
                 </div>
-                <p className="text-xs text-zinc-400 leading-relaxed">
-                  Are you sure you want to remove <strong className="text-white">{pendingRemoval.fullName}</strong> from this group?
+                <p className="text-xs text-muted leading-relaxed">
+                  Are you sure you want to remove <strong className="text-foreground">{pendingRemoval.fullName}</strong> from this group?
                 </p>
                 <div className="flex justify-end gap-2 pt-1">
-                  <Button size="sm" variant="ghost" className="text-zinc-300 text-xs h-8" onPress={() => setPendingRemoval(null)}>
+                  <Button size="sm" variant="ghost" className="text-foreground text-xs h-8" onPress={() => setPendingRemoval(null)}>
                     Cancel
                   </Button>
-                  <Button size="sm" variant="danger" className="bg-red-600 hover:bg-red-700 text-white text-xs h-8" onPress={handleConfirmRemoval}>
+                  <Button size="sm" variant="danger" className="bg-red-600 hover:bg-red-700 text-foreground text-xs h-8" onPress={handleConfirmRemoval}>
                     Remove
                   </Button>
                 </div>
@@ -553,16 +553,16 @@ export function GroupDetailsModal({ group, onClose }) {
         {isTransferModalOpen &&
           createPortal(
             <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/75 backdrop-blur-xs p-4">
-              <div className="w-full max-w-sm rounded-2xl border border-amber-500/30 bg-zinc-950 p-5 shadow-2xl space-y-4 animate-in fade-in zoom-in-95">
+              <div className="w-full max-w-sm rounded-2xl border border-amber-500/30 bg-background p-5 shadow-2xl space-y-4 animate-in fade-in zoom-in-95">
                 <div className="flex items-center gap-2 text-amber-400 font-bold text-base">
                   <CrownIcon className="size-5" />
                   Transfer Group Ownership
                 </div>
-                <p className="text-xs text-zinc-400 leading-relaxed">
+                <p className="text-xs text-muted leading-relaxed">
                   Choose an eligible group member to become the new sovereign Owner. You will step down to an Admin.
                 </p>
 
-                <div className="max-h-48 overflow-y-auto rounded-xl border border-zinc-800 bg-zinc-900/50 divide-y divide-zinc-800">
+                <div className="max-h-48 overflow-y-auto rounded-xl border border-border bg-surface divide-y divide-border">
                   {group.members
                     ?.filter((m) => String(m._id) !== String(authUser?._id))
                     .map((member) => (
@@ -570,24 +570,24 @@ export function GroupDetailsModal({ group, onClose }) {
                         key={member._id}
                         type="button"
                         className={`flex w-full items-center justify-between p-2.5 text-left text-xs transition ${
-                          selectedNewOwner === member._id ? "bg-cyan-500/15 text-cyan-300 font-bold" : "text-zinc-300 hover:bg-zinc-800"
+                          selectedNewOwner === member._id ? "bg-accent-soft text-accent font-bold" : "text-foreground hover:bg-surface-secondary"
                         }`}
                         onClick={() => setSelectedNewOwner(member._id)}
                       >
                         <span className="truncate">{member.fullName}</span>
-                        {selectedNewOwner === member._id && <CheckIcon className="size-4 text-cyan-400" />}
+                        {selectedNewOwner === member._id && <CheckIcon className="size-4 text-accent" />}
                       </button>
                     ))}
                 </div>
 
                 <div className="flex justify-end gap-2">
-                  <Button size="sm" variant="ghost" className="text-zinc-300 text-xs h-8" onPress={() => setIsTransferModalOpen(false)}>
+                  <Button size="sm" variant="ghost" className="text-foreground text-xs h-8" onPress={() => setIsTransferModalOpen(false)}>
                     Cancel
                   </Button>
                   <Button
                     size="sm"
                     variant="primary"
-                    className="bg-amber-500 hover:bg-amber-600 text-black font-bold text-xs h-8"
+                    className="bg-amber-500 hover:bg-amber-600 text-accent-foreground font-bold text-xs h-8"
                     isDisabled={!selectedNewOwner}
                     onPress={handleTransferOwnership}
                   >
@@ -603,7 +603,7 @@ export function GroupDetailsModal({ group, onClose }) {
         {isLeaveConfirmOpen &&
           createPortal(
             <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/75 backdrop-blur-xs p-4">
-              <div className="w-full max-w-xs rounded-2xl border border-zinc-800 bg-zinc-950 p-4 shadow-2xl space-y-3 animate-in fade-in zoom-in-95">
+              <div className="w-full max-w-xs rounded-2xl border border-border bg-background p-4 shadow-2xl space-y-3 animate-in fade-in zoom-in-95">
                 <div className="flex items-center gap-2 text-red-400 font-bold text-sm">
                   {isOwner && group.members?.length <= 1 ? (
                     <>
@@ -617,7 +617,7 @@ export function GroupDetailsModal({ group, onClose }) {
                     </>
                   )}
                 </div>
-                <p className="text-xs text-zinc-400 leading-relaxed">
+                <p className="text-xs text-muted leading-relaxed">
                   {isOwner && group.members?.length <= 1
                     ? "You are the last member. Leaving will permanently delete the group and all its messages."
                     : isOwner
@@ -625,10 +625,10 @@ export function GroupDetailsModal({ group, onClose }) {
                     : "Are you sure you want to leave this group conversation?"}
                 </p>
                 <div className="flex justify-end gap-2 pt-1">
-                  <Button size="sm" variant="ghost" className="text-zinc-300 text-xs h-8" onPress={() => setIsLeaveConfirmOpen(false)}>
+                  <Button size="sm" variant="ghost" className="text-foreground text-xs h-8" onPress={() => setIsLeaveConfirmOpen(false)}>
                     Cancel
                   </Button>
-                  <Button size="sm" variant="danger" className="bg-red-600 hover:bg-red-700 text-white text-xs h-8" onPress={handleLeaveGroup}>
+                  <Button size="sm" variant="danger" className="bg-red-600 hover:bg-red-700 text-foreground text-xs h-8" onPress={handleLeaveGroup}>
                     {isOwner && group.members?.length <= 1 ? "Delete" : "Leave"}
                   </Button>
                 </div>

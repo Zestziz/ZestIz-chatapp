@@ -40,7 +40,7 @@ export function DeleteConversationModal({
       aria-labelledby="delete-conversation-title"
     >
       <div
-        className="relative w-full max-w-md rounded-2xl border border-zinc-800 bg-zinc-900/95 p-6 shadow-2xl backdrop-blur-md text-foreground transition-all duration-200 animate-in zoom-in-95"
+        className="relative w-full max-w-md rounded-2xl border border-border bg-overlay p-6 shadow-2xl backdrop-blur-md text-foreground transition-all duration-200 animate-in zoom-in-95"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
@@ -48,7 +48,7 @@ export function DeleteConversationModal({
           type="button"
           disabled={isLoading}
           onClick={onClose}
-          className="absolute right-4 top-4 rounded-full p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-white transition-colors disabled:opacity-50"
+          className="absolute right-4 top-4 rounded-full p-1.5 text-muted hover:bg-surface-secondary hover:text-foreground transition-colors disabled:opacity-50"
           aria-label="Close modal"
         >
           <X className="size-4" />
@@ -62,22 +62,22 @@ export function DeleteConversationModal({
 
           <h3
             id="delete-conversation-title"
-            className="text-lg font-bold text-white leading-6"
+            className="text-lg font-bold text-foreground leading-6"
           >
             {isGroup ? "Clear Group Chat" : "Delete Conversation"}
           </h3>
 
-          <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
+          <p className="mt-2 text-sm text-muted leading-relaxed">
             {isGroup ? (
               <>
                 Are you sure you want to clear the message history for{" "}
-                <span className="font-semibold text-zinc-200">{userName}</span>?
+                <span className="font-semibold text-foreground">{userName}</span>?
                 This will clear messages on your device without removing you from the group.
               </>
             ) : (
               <>
                 Are you sure you want to delete your conversation with{" "}
-                <span className="font-semibold text-zinc-200">{userName}</span>?
+                <span className="font-semibold text-foreground">{userName}</span>?
                 This will clear your chat history with this user. This action cannot be undone.
               </>
             )}
@@ -92,7 +92,7 @@ export function DeleteConversationModal({
             size="md"
             isDisabled={isLoading}
             onPress={onClose}
-            className="w-full sm:w-auto bg-zinc-800 text-zinc-300 hover:bg-zinc-700 hover:text-white"
+            className="w-full sm:w-auto bg-surface-secondary text-foreground hover:bg-surface-tertiary hover:text-foreground"
           >
             Cancel
           </Button>
@@ -104,7 +104,7 @@ export function DeleteConversationModal({
             size="md"
             isDisabled={isLoading}
             onPress={onConfirm}
-            className="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white font-medium"
+            className="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-foreground font-medium"
           >
             {isLoading ? (
               <span className="flex items-center gap-2">

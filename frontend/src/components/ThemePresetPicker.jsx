@@ -23,17 +23,17 @@ export function ThemePresetPicker() {
 
       <Modal.Backdrop variant="opaque">
         <Modal.Container size="md" scroll="inside" placement="center">
-          <Modal.Dialog className="max-h-[85dvh] border border-white/10 bg-[#2a2a2c] text-foreground shadow-2xl">
-            <Modal.Header className="flex flex-row items-center justify-between gap-3 border-b border-white/10 pb-3">
-              <Modal.Heading className="text-lg font-semibold tracking-tight text-white">
+          <Modal.Dialog className="max-h-[85dvh] border border-border bg-overlay text-foreground shadow-xl">
+            <Modal.Header className="flex flex-row items-center justify-between gap-3 border-b border-border pb-3">
+              <Modal.Heading className="text-lg font-semibold tracking-tight text-foreground">
                 Accent theme
               </Modal.Heading>
               <Modal.CloseTrigger />
             </Modal.Header>
 
             <Modal.Body className="isolate pt-4">
-              <p className="mb-4 text-sm text-zinc-400">
-                HeroUI components use the accent color for primary actions and focus.
+              <p className="mb-4 text-sm leading-6 text-muted">
+                Choose a quiet accent for primary actions and focus states.
               </p>
               <div className="grid grid-cols-3 gap-4 sm:grid-cols-4">
                 {HERO_UI_THEME_PRESETS.map((p) => {
@@ -46,14 +46,14 @@ export function ThemePresetPicker() {
                       className={[
                         "relative flex flex-col items-center gap-2 rounded-xl p-2 text-center transition-colors",
                         selected
-                          ? "bg-white/10 ring-2 ring-accent ring-offset-2 ring-offset-[#2a2a2c]"
-                          : "hover:bg-white/6",
+                          ? "bg-accent-soft ring-2 ring-accent ring-offset-2 ring-offset-background"
+                          : "hover:bg-background",
                       ].join(" ")}
                       aria-pressed={selected}
                     >
                       <span className="relative">
                         <span
-                          className="block size-14 shrink-0 rounded-full shadow-md ring-1 ring-white/20"
+                          className="block size-14 shrink-0 rounded-full border border-border shadow-sm"
                           style={{ background: p.swatch }}
                         />
 
@@ -66,7 +66,7 @@ export function ThemePresetPicker() {
                       <span
                         className={[
                           "text-[11px] font-medium leading-tight",
-                          selected ? "text-white" : "text-zinc-400",
+                          selected ? "text-foreground" : "text-muted",
                         ].join(" ")}
                       >
                         {p.label}

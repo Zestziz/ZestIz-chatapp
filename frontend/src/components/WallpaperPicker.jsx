@@ -10,7 +10,7 @@ function WallpaperThumb({ wallpaper, selected, onSelect }) {
       type="button"
       onClick={() => onSelect(wallpaper.id)}
       className={[
-        "relative aspect-4/3 w-full overflow-hidden rounded-xl bg-zinc-900 contain-[layout]",
+        "relative aspect-4/3 w-full overflow-hidden rounded-[10px] border border-border bg-surface-secondary contain-[layout]",
         selected
           ? "outline-2 outline-offset-2 outline-white"
           : "outline-1 outline-transparent hover:outline-white/45",
@@ -69,10 +69,10 @@ export function WallpaperPicker() {
 
       <Modal.Backdrop variant="opaque">
         <Modal.Container size="lg" scroll="inside" placement="center">
-          <Modal.Dialog className="max-h-[85dvh] border border-white/10 bg-[#2a2a2c] text-foreground shadow-2xl">
-            <Modal.Header className="flex flex-row items-center justify-between gap-3 border-b border-white/10 pb-3">
-              <Modal.Heading className="text-lg font-semibold tracking-tight text-white">
-                Backdrop
+          <Modal.Dialog className="max-h-[85dvh] border border-border bg-overlay text-foreground shadow-xl">
+            <Modal.Header className="flex flex-row items-center justify-between gap-3 border-b border-border pb-3">
+              <Modal.Heading className="text-lg font-semibold tracking-tight text-foreground">
+                Background
               </Modal.Heading>
               <Modal.CloseTrigger />
             </Modal.Header>
@@ -80,7 +80,7 @@ export function WallpaperPicker() {
             <Modal.Body className="isolate space-y-8 pt-4">
               {WALLPAPER_SECTIONS.map((section) => (
                 <section key={section.id} className="space-y-3">
-                  <h3 className="text-sm font-medium text-zinc-400">{section.title}</h3>
+                  <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">{section.title}</h3>
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
                     {WALLPAPERS.filter((w) => w.category === section.id).map((w) => (
                       <WallpaperThumb

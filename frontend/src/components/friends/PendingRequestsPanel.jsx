@@ -24,26 +24,26 @@ export default function PendingRequestsPanel() {
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="flex items-center justify-between w-full py-2 px-1 text-[11px] font-semibold tracking-wider text-zinc-400 uppercase cursor-pointer hover:text-zinc-200 transition select-none group focus:outline-none"
+        className="flex items-center justify-between w-full py-2 px-1 text-[11px] font-semibold tracking-wider text-muted uppercase cursor-pointer hover:text-foreground transition select-none group focus:outline-none"
       >
         <div className="flex items-center gap-2">
-          <UserPlus className="w-3.5 h-3.5 text-zinc-400 group-hover:text-zinc-300 transition-colors" />
+          <UserPlus className="w-3.5 h-3.5 text-muted group-hover:text-foreground transition-colors" />
           <span>Pending Requests</span>
-          <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-zinc-800 text-zinc-400 font-mono leading-none">
+          <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-surface-secondary text-muted font-mono leading-none">
             {totalRequests}
           </span>
         </div>
         {isOpen ? (
-          <ChevronDown className="w-3.5 h-3.5 text-zinc-400 group-hover:text-zinc-300 transition-transform" />
+          <ChevronDown className="w-3.5 h-3.5 text-muted group-hover:text-foreground transition-transform" />
         ) : (
-          <ChevronRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-zinc-300 transition-transform" />
+          <ChevronRight className="w-3.5 h-3.5 text-muted group-hover:text-foreground transition-transform" />
         )}
       </button>
 
       {isOpen && (
         <div className="pt-2 pb-1 space-y-3 transition-all">
           {totalRequests === 0 ? (
-            <p className="text-[11px] text-zinc-500 text-center py-2 italic bg-zinc-900/40 rounded-lg border border-zinc-800/50">
+            <p className="text-[11px] text-muted text-center py-2 italic bg-surface-secondary rounded-lg border border-border">
               No pending requests
             </p>
           ) : (
@@ -51,7 +51,7 @@ export default function PendingRequestsPanel() {
               {/* Incoming Requests */}
               {incomingRequests.length > 0 && (
                 <div className="space-y-1.5">
-                  <div className="flex items-center gap-1.5 px-1 text-[10px] font-semibold text-zinc-500 uppercase tracking-wider">
+                  <div className="flex items-center gap-1.5 px-1 text-[10px] font-semibold text-muted uppercase tracking-wider">
                     <span>Incoming ({incomingRequests.length})</span>
                   </div>
                   <ul className="space-y-1.5">
@@ -60,7 +60,7 @@ export default function PendingRequestsPanel() {
                       return (
                         <li
                           key={req._id}
-                          className="flex items-center justify-between p-2 rounded-xl bg-zinc-900/40 border border-zinc-800/80 hover:border-zinc-700 transition-colors"
+                          className="flex items-center justify-between p-2 rounded-xl bg-surface-secondary border border-border hover:border-border transition-colors"
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
                             <Avatar className="w-7 h-7 shrink-0">
@@ -68,15 +68,15 @@ export default function PendingRequestsPanel() {
                                 src={sender.profilePic || sender.avatar || sender.imageUrl || sender.avatarUrl}
                                 alt={sender.fullName}
                               />
-                              <Avatar.Fallback className="text-[10px] font-medium text-zinc-300">
+                              <Avatar.Fallback className="text-[10px] font-medium text-foreground">
                                 {getInitials(sender.fullName || "User")}
                               </Avatar.Fallback>
                             </Avatar>
                             <div className="min-w-0">
-                              <p className="text-xs font-medium text-zinc-200 truncate leading-tight">
+                              <p className="text-xs font-medium text-foreground truncate leading-tight">
                                 {sender.fullName}
                               </p>
-                              <p className="text-[10px] text-zinc-500 truncate mt-0.5">
+                              <p className="text-[10px] text-muted truncate mt-0.5">
                                 {sender.username ? `@${sender.username}` : sender.email}
                               </p>
                             </div>
@@ -95,7 +95,7 @@ export default function PendingRequestsPanel() {
                             <button
                               type="button"
                               onClick={() => rejectRequest(sender._id)}
-                              className="flex items-center justify-center p-1 rounded-full bg-zinc-800/80 hover:bg-red-500/20 text-zinc-400 hover:text-red-400 border border-zinc-700 hover:border-red-500/30 transition-all duration-150 active:scale-95 cursor-pointer"
+                              className="flex items-center justify-center p-1 rounded-full bg-surface-secondary hover:bg-red-500/20 text-muted hover:text-red-400 border border-border hover:border-red-500/30 transition-all duration-150 active:scale-95 cursor-pointer"
                               title="Decline"
                             >
                               <UserX className="w-3 h-3" />
@@ -111,7 +111,7 @@ export default function PendingRequestsPanel() {
               {/* Outgoing Requests */}
               {outgoingRequests.length > 0 && (
                 <div className="space-y-1.5">
-                  <div className="flex items-center gap-1.5 px-1 text-[10px] font-semibold text-zinc-500 uppercase tracking-wider">
+                  <div className="flex items-center gap-1.5 px-1 text-[10px] font-semibold text-muted uppercase tracking-wider">
                     <span>Sent ({outgoingRequests.length})</span>
                   </div>
                   <ul className="space-y-1.5">
@@ -120,7 +120,7 @@ export default function PendingRequestsPanel() {
                       return (
                         <li
                           key={req._id}
-                          className="flex items-center justify-between p-2 rounded-xl bg-zinc-900/40 border border-zinc-800/80 hover:border-zinc-700 transition-colors"
+                          className="flex items-center justify-between p-2 rounded-xl bg-surface-secondary border border-border hover:border-border transition-colors"
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
                             <Avatar className="w-7 h-7 shrink-0">
@@ -128,15 +128,15 @@ export default function PendingRequestsPanel() {
                                 src={receiver.profilePic || receiver.avatar || receiver.imageUrl || receiver.avatarUrl}
                                 alt={receiver.fullName}
                               />
-                              <Avatar.Fallback className="text-[10px] font-medium text-zinc-300">
+                              <Avatar.Fallback className="text-[10px] font-medium text-foreground">
                                 {getInitials(receiver.fullName || "User")}
                               </Avatar.Fallback>
                             </Avatar>
                             <div className="min-w-0">
-                              <p className="text-xs font-medium text-zinc-200 truncate leading-tight">
+                              <p className="text-xs font-medium text-foreground truncate leading-tight">
                                 {receiver.fullName}
                               </p>
-                              <p className="text-[10px] text-zinc-500 truncate mt-0.5">
+                              <p className="text-[10px] text-muted truncate mt-0.5">
                                 {receiver.username ? `@${receiver.username}` : receiver.email}
                               </p>
                             </div>
@@ -145,7 +145,7 @@ export default function PendingRequestsPanel() {
                           <button
                             type="button"
                             onClick={() => cancelRequest(receiver._id)}
-                            className="flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-full bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 border border-zinc-700 hover:border-red-500/40 hover:text-red-400 transition-all duration-150 active:scale-95 shrink-0 font-medium cursor-pointer"
+                            className="flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-full bg-surface-secondary hover:bg-zinc-700 text-foreground border border-border hover:border-red-500/40 hover:text-red-400 transition-all duration-150 active:scale-95 shrink-0 font-medium cursor-pointer"
                           >
                             Cancel
                           </button>
