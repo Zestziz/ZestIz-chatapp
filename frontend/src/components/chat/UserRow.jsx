@@ -1,9 +1,11 @@
 import { memo } from "react";
-import { Avatar, Button } from "@heroui/react";
-import { UserPlus, Clock, Check, X, UserMinus } from "lucide-react";
+import { Avatar } from "@heroui/react";
+import { CheckIcon, Clock3Icon, UserMinusIcon, UserPlusIcon, XIcon } from "lucide-react";
 import { AvatarWithOnlineIndicator } from "./AvatarWithOnlineIndicator";
 import { useFriendStore } from "../../store/useFriendStore";
 import { getOptimizedMediaUrl } from "../../lib/imagekit";
+
+const actionClassName = "inline-flex min-h-8 shrink-0 items-center justify-center gap-1.5 rounded-[8px] border border-border bg-surface px-2.5 text-[11px] font-semibold text-foreground transition hover:bg-surface-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 export const UserRow = memo(function UserRow({ user, selected, onSelect, onProfile }) {
   const friends = useFriendStore((state) => state.friends);
@@ -16,68 +18,63 @@ export const UserRow = memo(function UserRow({ user, selected, onSelect, onProfi
   const cancelRequest = useFriendStore((state) => state.cancelRequest);
   const removeFriend = useFriendStore((state) => state.removeFriend);
 
-  const isFriend = friends.some((f) => (f._id || f.id) === (user.id || user._id));
-  const isPendingOutgoing = outgoingRequests.some((r) => (r.receiver._id || r.receiver.id) === (user.id || user._id));
-  const incomingRequest = incomingRequests.find((r) => (r.sender._id || r.sender.id) === (user.id || user._id));
-
-  const handleAction = (e) => {
-    e.stopPropagation();
-  };
-
-  const avatarSrc = getOptimizedMediaUrl(
-    user.profilePic || user.avatar || user.avatarUrl || user.imageUrl,
-    "avatar"
-  );
+  const userId = user.id || user._id;
+  const isFriend = friends.some((friend) => (friend._id || friend.id) === userId);
+  const isPendingOutgoing = outgoingRequests.some((request) => (request.receiver._id || request.receiver.id) === userId);
+  const incomingRequest = incomingRequests.find((request) => (request.sender._id || request.sender.id) === userId);
+  const avatarSrc = getOptimizedMediaUrl(user.profilePic || user.avatar || user.avatarUrl || user.imageUrl, "avatar");
 
   return (
-    <button
-      type="button"
-      onClick={onSelect}
-      className={`flex w-full items-center gap-3 border-b border-border/50 px-3 py-3 text-left transition-colors sm:px-4 zestiz-conversation-list ${
-        selected ? "bg-accent-soft/75" : "hover:bg-surface/70"
-      }`}
-    >
-      <AvatarWithOnlineIndicator isOnline={user.isOnline ?? false} onClick={(event) => { event.stopPropagation(); onProfile?.(); }}>
-        <Avatar className="size-11 shrink-0">
-          <Avatar.Image alt={user.name} src={avatarSrc} />
-          <Avatar.Fallback className="text-sm font-medium">{user.initials}</Avatar.Fallback>
-        </Avatar>
-      </AvatarWithOnlineIndicator>
+    <div className={`group flex items-center gap-2 rounded-[10px] px-3 py-2.5 transition-colors ${selected ? "bg-accent-soft" : "hover:bg-background"}`}>
+      <button
+        type="button"
+        className="shrink-0 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        aria-label={`Open profile for ${user.name}`}
+        onClick={onProfile}
+      >
+        <AvatarWithOnlineIndicator isOnline={user.isOnline ?? false} dotClassName="size-[10px]">
+          <Avatar className="size-10">
+            <Avatar.Image alt={user.name} src={avatarSrc} />
+            <Avatar.Fallback className="bg-surface-secondary text-xs font-semibold text-foreground">{user.initials}</Avatar.Fallback>
+          </Avatar>
+        </AvatarWithOnlineIndicator>
+      </button>
 
-      <div className="min-w-0 flex-1">
-        <p className="truncate text-[14px] font-semibold">{user.name}</p>
-      </div>
+      <button
+        type="button"
+        onClick={onSelect}
+        aria-current={selected ? "true" : undefined}
+        className="min-w-0 flex-1 rounded-md py-1 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        <span className="block truncate text-[13px] font-semibold">{user.name}</span>
+        {user.username ? <span className="mt-0.5 block truncate text-[11px] text-muted">@{user.username}</span> : <span className="mt-0.5 block text-[11px] text-muted">{user.isOnline ? "Online now" : "Open conversation"}</span>}
+      </button>
 
-      <div className="flex items-center gap-1" onClick={handleAction}>
-        {isFriend ? (
-          <Button
-            size="sm"
-            variant="flat"
-            color="danger"
-            className="gap-1"
-            onPress={() => removeFriend(user.id || user._id)}
-          >
-            <UserMinus className="size-4" /> Unfriend
-          </Button>
-        ) : incomingRequest ? (
-          <>
-            <Button isIconOnly size="sm" color="success" variant="flat" onPress={() => acceptRequest(user.id || user._id)}>
-              <Check className="size-4" />
-            </Button>
-            <Button isIconOnly size="sm" color="danger" variant="flat" onPress={() => rejectRequest(user.id || user._id)}>
-              <X className="size-4" />
-            </Button>
-          </>
-        ) : isPendingOutgoing ? (
-          <Button size="sm" variant="flat" color="default" className="gap-1" onPress={() => cancelRequest(user.id || user._id)}>
-            <Clock className="size-4" /> Pending
-          </Button>
-        ) : (
-          <Button size="sm" variant="flat" color="primary" className="gap-1" onPress={() => sendFriendRequest(user.id || user._id)}>
-            <UserPlus className="size-4" /> Add
-          </Button>
-        )}
-      </div>
-    </button>
+      {isFriend ? (
+        <button type="button" className={actionClassName} aria-label={`Remove ${user.name} from friends`} onClick={() => removeFriend(userId)}>
+          <UserMinusIcon className="size-3.5" aria-hidden />
+          Friend
+        </button>
+      ) : incomingRequest ? (
+        <div className="flex shrink-0 items-center gap-1">
+          <button type="button" className="flex size-8 items-center justify-center rounded-[8px] bg-accent text-accent-foreground transition hover:bg-accent/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" aria-label={`Accept ${user.name}'s request`} onClick={() => acceptRequest(userId)}>
+            <CheckIcon className="size-4" aria-hidden />
+          </button>
+          <button type="button" className="flex size-8 items-center justify-center rounded-[8px] border border-border text-muted transition hover:bg-danger/10 hover:text-danger focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger" aria-label={`Decline ${user.name}'s request`} onClick={() => rejectRequest(userId)}>
+            <XIcon className="size-4" aria-hidden />
+          </button>
+        </div>
+      ) : isPendingOutgoing ? (
+        <button type="button" className={actionClassName} onClick={() => cancelRequest(userId)}>
+          <Clock3Icon className="size-3.5" aria-hidden />
+          Sent
+        </button>
+      ) : (
+        <button type="button" className={`${actionClassName} border-accent/20 text-accent hover:bg-accent-soft`} onClick={() => sendFriendRequest(userId)}>
+          <UserPlusIcon className="size-3.5" aria-hidden />
+          Add
+        </button>
+      )}
+    </div>
   );
 });

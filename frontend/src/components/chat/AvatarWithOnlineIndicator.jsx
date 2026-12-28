@@ -6,7 +6,7 @@ export function AvatarWithOnlineIndicator({ isOnline, children, dotClassName = "
     <div className="relative inline-flex shrink-0" onClick={onClick} role={onClick ? "button" : undefined} tabIndex={onClick ? 0 : undefined}>
       {children}
       <span
-        className={`pointer-events-none absolute bottom-0 right-0 z-10 size-[11px] rounded-full border-[2.5px] border-white shadow-sm dark:border-zinc-950 ${isOnline ? "bg-emerald-500" : "bg-[#C7C7CC] dark:bg-[#636366]"} ${dotClassName}`}
+        className={`pointer-events-none absolute bottom-0 right-0 z-10 size-[11px] rounded-full border-2 border-[var(--surface)] ${isOnline ? "bg-success" : "bg-surface-tertiary"} ${dotClassName}`}
         aria-hidden
       />
       <span className="sr-only">{isOnline ? "Online" : "Offline"}</span>
