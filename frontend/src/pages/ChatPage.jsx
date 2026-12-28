@@ -1,4 +1,3 @@
-import { useWallpaper } from "../context/wallpaper";
 import { useChatStore } from "../store/useChatStore";
 import { useFriendStore } from "../store/useFriendStore";
 import { useSelectedConversation } from "../hooks/useSelectedConversation";
@@ -18,7 +17,6 @@ const ProfileModal = lazy(() =>
 );
 
 function ChatPage() {
-  const { frameStyle } = useWallpaper();
   const openProfile = useChatStore((state) => state.openProfile);
   const profileUser = useChatStore((state) => state.profileUser);
   const closeProfile = useChatStore((state) => state.closeProfile);
@@ -66,8 +64,8 @@ function ChatPage() {
   }, [getGroupMessages, getMessages, activeConversationId]);
 
   return (
-    <div className="flex h-dvh flex-col overflow-hidden bg-background p-0 text-foreground sm:p-3 lg:p-4" style={frameStyle}>
-      <div className="mx-auto flex h-full w-full min-h-0 max-w-[1680px] flex-1 overflow-hidden border-border bg-surface text-foreground sm:rounded-[16px] sm:border sm:shadow-[0_14px_48px_-30px_rgba(30,38,30,0.28)]">
+    <div className="flex h-dvh w-full overflow-hidden bg-background text-foreground">
+      <div className="flex h-full w-full min-h-0 overflow-hidden bg-surface text-foreground">
         <ChatSidebar onOpenProfile={openProfile} />
 
         <div

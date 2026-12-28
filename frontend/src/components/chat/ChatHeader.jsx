@@ -4,9 +4,6 @@ import { BellIcon, ChevronLeftIcon, MoreHorizontalIcon, PinIcon, SearchIcon, Vol
 import { AvatarWithOnlineIndicator } from "./AvatarWithOnlineIndicator";
 import { DeleteConversationModal } from "./DeleteConversationModal";
 
-import { ThemePresetPicker } from "../ThemePresetPicker";
-import { ThemeToggle } from "../ThemeToggle";
-import { WallpaperPicker } from "../WallpaperPicker";
 
 import { useChatStore } from "../../store/useChatStore";
 import { useAuthStore } from "../../store/useAuthStore";
@@ -230,11 +227,6 @@ export function ChatHeader() {
                 Message sounds {isSoundEnabled ? "on" : "off"}
               </Button>
               <div className="my-1 border-t border-border" />
-              <div className="grid grid-cols-3 gap-1">
-                <div className="flex flex-col items-center gap-1 rounded-[8px] bg-background px-1 py-2 text-[10px] text-muted"><span>Theme</span><ThemeToggle /></div>
-                <div className="flex flex-col items-center gap-1 rounded-[8px] bg-background px-1 py-2 text-[10px] text-muted"><span>Accent</span><ThemePresetPicker /></div>
-                <div className="flex flex-col items-center gap-1 rounded-[8px] bg-background px-1 py-2 text-[10px] text-muted"><span>Backdrop</span><WallpaperPicker /></div>
-              </div>
               {activeConversation && !activeConversation.isGroup ? (
                 <>
                   <div className="my-1 border-t border-border" />

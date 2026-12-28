@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @import "@heroui/styles"; 
-@import "./styles/heroui-theme-presets.css";
 
 :root {
   --zestiz-radius-sm: 8px;
@@ -18,50 +17,50 @@
   html[data-theme="light"],
   html[data-theme="default"] {
     color-scheme: light;
-    --background: #f3f2ec;
-    --foreground: #202720;
-    --surface: #fbfaf6;
-    --surface-foreground: #202720;
-    --surface-secondary: #eeede6;
-    --surface-tertiary: #e7e6de;
-    --overlay: #fbfaf6;
-    --overlay-foreground: #202720;
-    --muted: #6d746c;
-    --default: #e7e6de;
-    --default-foreground: #202720;
-    --accent: #315b45;
-    --accent-foreground: #fbfaf6;
-    --field-background: #fbfaf6;
-    --field-foreground: #202720;
-    --field-placeholder: #777d74;
-    --border: #d8d9d0;
-    --separator: #e2e2d9;
-    --focus: #315b45;
+    --background: #f5f3fb;
+    --foreground: #211d32;
+    --surface: #fff;
+    --surface-foreground: #211d32;
+    --surface-secondary: #efedf7;
+    --surface-tertiary: #e6e2f1;
+    --overlay: #fff;
+    --overlay-foreground: #211d32;
+    --muted: #77738a;
+    --default: #e6e2f1;
+    --default-foreground: #211d32;
+    --accent: #5947e8;
+    --accent-foreground: #fff;
+    --field-background: #fff;
+    --field-foreground: #211d32;
+    --field-placeholder: #89859a;
+    --border: #dcd8eb;
+    --separator: #e7e3f0;
+    --focus: #5947e8;
     --radius: 0.625rem;
   }
 
   html.dark,
   html[data-theme="dark"] {
     color-scheme: dark;
-    --background: #191d1a;
-    --foreground: #eceee8;
-    --surface: #222722;
-    --surface-foreground: #eceee8;
-    --surface-secondary: #292f29;
-    --surface-tertiary: #303730;
-    --overlay: #242a24;
-    --overlay-foreground: #eceee8;
-    --muted: #a2aa9f;
-    --default: #303730;
-    --default-foreground: #eceee8;
-    --accent: #91b99b;
-    --accent-foreground: #152117;
-    --field-background: #222722;
-    --field-foreground: #eceee8;
-    --field-placeholder: #929b90;
-    --border: #394139;
-    --separator: #303730;
-    --focus: #91b99b;
+    --background: #11101a;
+    --foreground: #f5f2ff;
+    --surface: #191827;
+    --surface-foreground: #f5f2ff;
+    --surface-secondary: #222034;
+    --surface-tertiary: #2c2941;
+    --overlay: #201e31;
+    --overlay-foreground: #f5f2ff;
+    --muted: #a29db8;
+    --default: #2c2941;
+    --default-foreground: #f5f2ff;
+    --accent: #a99aff;
+    --accent-foreground: #171326;
+    --field-background: #191827;
+    --field-foreground: #f5f2ff;
+    --field-placeholder: #8f8aa5;
+    --border: #37334e;
+    --separator: #302c44;
+    --focus: #a99aff;
     --radius: 0.625rem;
   }
 }
