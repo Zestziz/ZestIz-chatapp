@@ -10,8 +10,8 @@ export function PollCard({ poll, isOwnMessage, onVote, onClose }) {
   );
 
   return (
-    <div className="w-full my-1 rounded-2xl border border-neutral-800 bg-neutral-900/95 p-4 shadow-xl overflow-visible text-white">
-      <p className="flex items-center gap-2 font-semibold text-white">
+    <div className="my-1 w-full overflow-visible rounded-2xl border border-border bg-surface p-4 text-foreground shadow-sm">
+      <p className="flex items-center gap-2 font-semibold text-foreground">
         <BarChart3Icon className="size-4 text-accent" />
         <span className="break-words flex-1">{poll?.question || "Poll"}</span>
       </p>
@@ -32,8 +32,8 @@ export function PollCard({ poll, isOwnMessage, onVote, onClose }) {
               }}
               className={`relative block w-full overflow-hidden rounded-xl border p-2.5 text-left text-sm transition-all ${
                 isSelected
-                  ? "border-accent bg-accent/20 font-medium text-white"
-                  : "border-neutral-700/60 bg-neutral-800/70 hover:bg-neutral-800 text-neutral-200"
+                  ? "border-accent bg-accent-soft font-medium text-foreground"
+                  : "border-border bg-background hover:bg-surface-secondary text-foreground"
               } ${poll?.isClosed ? "cursor-default opacity-85" : "cursor-pointer"}`}
             >
               <span
@@ -50,7 +50,7 @@ export function PollCard({ poll, isOwnMessage, onVote, onClose }) {
           );
         })}
       </div>
-      <div className="flex items-center justify-between text-xs text-neutral-400 mt-3">
+      <div className="mt-3 flex items-center justify-between text-xs text-muted">
         <span>
           {totalVotes} vote{totalVotes === 1 ? "" : "s"}
           {poll?.isClosed ? " · Poll closed" : ""}
