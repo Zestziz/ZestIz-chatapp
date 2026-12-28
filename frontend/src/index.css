@@ -3,15 +3,67 @@
 @import "./styles/heroui-theme-presets.css";
 
 :root {
-  --zestiz-radius-sm: 10px;
-  --zestiz-radius-md: 16px;
-  --zestiz-radius-lg: 22px;
-  --zestiz-sidebar-width: 328px;
-  --zestiz-line: color-mix(in oklab, currentColor 10%, transparent);
+  --zestiz-radius-sm: 8px;
+  --zestiz-radius-md: 12px;
+  --zestiz-radius-lg: 16px;
+  --zestiz-sidebar-width: 360px;
+  --zestiz-line: color-mix(in oklab, currentColor 12%, transparent);
   --zestiz-muted-surface: color-mix(in oklab, currentColor 4%, transparent);
-  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-family: Inter, "Segoe UI", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+}
+
+@layer base {
+  html[data-theme="light"],
+  html[data-theme="default"] {
+    color-scheme: light;
+    --background: #f3f2ec;
+    --foreground: #202720;
+    --surface: #fbfaf6;
+    --surface-foreground: #202720;
+    --surface-secondary: #eeede6;
+    --surface-tertiary: #e7e6de;
+    --overlay: #fbfaf6;
+    --overlay-foreground: #202720;
+    --muted: #6d746c;
+    --default: #e7e6de;
+    --default-foreground: #202720;
+    --accent: #315b45;
+    --accent-foreground: #fbfaf6;
+    --field-background: #fbfaf6;
+    --field-foreground: #202720;
+    --field-placeholder: #777d74;
+    --border: #d8d9d0;
+    --separator: #e2e2d9;
+    --focus: #315b45;
+    --radius: 0.625rem;
+  }
+
+  html.dark,
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --background: #191d1a;
+    --foreground: #eceee8;
+    --surface: #222722;
+    --surface-foreground: #eceee8;
+    --surface-secondary: #292f29;
+    --surface-tertiary: #303730;
+    --overlay: #242a24;
+    --overlay-foreground: #eceee8;
+    --muted: #a2aa9f;
+    --default: #303730;
+    --default-foreground: #eceee8;
+    --accent: #91b99b;
+    --accent-foreground: #152117;
+    --field-background: #222722;
+    --field-foreground: #eceee8;
+    --field-placeholder: #929b90;
+    --border: #394139;
+    --separator: #303730;
+    --focus: #91b99b;
+    --radius: 0.625rem;
+  }
 }
 
 html,
@@ -23,7 +75,8 @@ body,
 
 body {
   margin: 0;
-  background: #101116;
+  background: var(--background);
+  color: var(--foreground);
 }
 
 button,
@@ -31,6 +84,15 @@ input,
 textarea,
 select {
   font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  color: var(--accent-foreground);
+  background: var(--accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
