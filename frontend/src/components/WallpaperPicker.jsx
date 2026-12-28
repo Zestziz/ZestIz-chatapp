@@ -18,19 +18,23 @@ function WallpaperThumb({ wallpaper, selected, onSelect }) {
       ].join(" ")}
       aria-pressed={selected}
     >
-      <img
-        src={wallpaper.url}
-        alt=""
-        width={320}
-        height={240}
-        className="pointer-events-none h-full w-full object-cover select-none"
-        loading="lazy"
-        decoding="async"
-        fetchPriority="low"
-        sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 200px"
-        referrerPolicy="no-referrer"
-        draggable={false}
-      />
+      {wallpaper.url ? (
+        <img
+          src={wallpaper.url}
+          alt=""
+          width={320}
+          height={240}
+          className="pointer-events-none h-full w-full object-cover select-none"
+          loading="lazy"
+          decoding="async"
+          fetchPriority="low"
+          sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 200px"
+          referrerPolicy="no-referrer"
+          draggable={false}
+        />
+      ) : (
+        <span className="absolute inset-0 bg-[linear-gradient(145deg,#f8f6ef,#e8e6dc)]" aria-hidden />
+      )}
       <span className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-black/55 px-2 py-1.5 text-left text-[11px] font-medium leading-tight text-white/95">
         {wallpaper.label}
       </span>

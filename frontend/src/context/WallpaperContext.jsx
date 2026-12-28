@@ -6,9 +6,9 @@ const STORAGE_KEY = "chat-wallpaper-id";
 
 function readStoredWallpaperId() {
   const wallpaperId = localStorage.getItem(STORAGE_KEY);
-  if (wallpaperId) return wallpaperId;
+  if (wallpaperId && wallpaperId !== "sonoma-horizon") return wallpaperId;
 
-  return "sonoma-horizon";
+  return "linen";
 }
 
 export function WallpaperProvider({ children }) {

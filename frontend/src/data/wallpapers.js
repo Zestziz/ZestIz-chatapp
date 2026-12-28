@@ -5,6 +5,12 @@ export const WALLPAPER_SECTIONS = [
 
 export const WALLPAPERS = [
   {
+    id: "linen",
+    category: "desktop",
+    label: "Linen",
+    url: null,
+  },
+  {
     id: "sonoma-horizon",
     category: "desktop",
     label: "Sonoma Horizon",
@@ -85,6 +91,8 @@ export const WALLPAPERS = [
 ];
 
 export function frameStyleFromUrl(url) {
+  if (!url) return { backgroundColor: "var(--background)" };
+
   return {
     backgroundImage: `url("${url}")`,
     backgroundSize: "cover",

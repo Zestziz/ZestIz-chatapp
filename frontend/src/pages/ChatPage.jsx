@@ -66,8 +66,8 @@ function ChatPage() {
   }, [getGroupMessages, getMessages, activeConversationId]);
 
   return (
-    <div className="flex h-dvh flex-col overflow-hidden bg-black/20 p-0 text-foreground sm:p-2 lg:p-4" style={frameStyle}>
-      <div className="mx-auto flex h-full w-full min-h-0 flex-1 overflow-hidden bg-background/95 text-foreground sm:rounded-[22px] sm:border sm:border-white/10 sm:shadow-2xl">
+    <div className="flex h-dvh flex-col overflow-hidden bg-background p-0 text-foreground sm:p-3 lg:p-4" style={frameStyle}>
+      <div className="mx-auto flex h-full w-full min-h-0 max-w-[1680px] flex-1 overflow-hidden border-border bg-surface text-foreground sm:rounded-[16px] sm:border sm:shadow-[0_14px_48px_-30px_rgba(30,38,30,0.28)]">
         <ChatSidebar onOpenProfile={openProfile} />
 
         <div
