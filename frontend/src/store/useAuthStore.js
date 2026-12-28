@@ -3,7 +3,7 @@ import { axiosInstance } from "../lib/axios";
 import { io } from "socket.io-client";
 import { useFriendStore } from "./useFriendStore";
 
-const BASE_URL = import.meta.env.MODE === "development" ? "http://localhost:3000" : "/";
+const BASE_URL = import.meta.env.MODE === "development" ? `http://${window.location.hostname}:3000` : "/";
 
 export const useAuthStore = create((set, get) => ({
   authUser: null,
